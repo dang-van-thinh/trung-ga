@@ -976,19 +976,41 @@ const App = {
     // PRODUCT SECTION COUNTDOWN (resets daily at midnight)
     // ============================================
     startProductCountdown: () => {
-        const update = () => {
-            const now = new Date();
-            const midnight = new Date(now);
-            midnight.setHours(23, 59, 59, 999);
-            const distance = midnight - now;
+        const qoCfg = siteData.quickOfferCountdown;
+        let targetTime;
 
-            const hours = Math.floor(distance / (1000 * 60 * 60));
-            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
-            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+        if (qoCfg && qoCfg.endDate) {
+            const configured = new Date(qoCfg.endDate).getTime();
+            const now = Date.now();
+            if (configured > now) {
+                targetTime = configured;
+            }
+        }
+
+        if (!targetTime) {
+            const midnight = new Date();
+            midnight.setHours(23, 59, 59, 999);
+            targetTime = midnight.getTime();
+        }
+
+        const update = () => {
+            const now = Date.now();
+            const distance = targetTime - now;
 
             const hoursEl = document.getElementById('product-countdown-hours');
             const minutesEl = document.getElementById('product-countdown-minutes');
             const secondsEl = document.getElementById('product-countdown-seconds');
+
+            if (distance <= 0) {
+                if (hoursEl) hoursEl.textContent = '00';
+                if (minutesEl) minutesEl.textContent = '00';
+                if (secondsEl) secondsEl.textContent = '00';
+                return;
+            }
+
+            const hours = Math.floor(distance / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
 
             if (hoursEl) hoursEl.textContent = String(hours).padStart(2, '0');
             if (minutesEl) minutesEl.textContent = String(minutes).padStart(2, '0');

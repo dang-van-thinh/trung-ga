@@ -463,7 +463,7 @@ const siteData = {
     quickOfferCountdown: {
         enabled: true,
         label: '⏱️ Ưu đãi kết thúc sau:',
-        endDate: '2026-09-25T23:59:59' // Ngày kết thúc chương trình 25/9
+        endDate: '2026-12-04T23:59:59' // Ngày kết thúc chương trình: hết ngày 04/12/2026
     },
 
     // ============================================================
@@ -515,7 +515,7 @@ const siteData = {
         countdown: {
             title: '⏰ Kết thúc sau:',
             enabled: true,                      // [THAY] true = hiện đếm ngược
-            endDate: '2026-06-07T23:59:59'      // [THAY] ngày kết thúc chương trình
+            endDate: '2026-12-04T23:59:59'      // [THAY] ngày kết thúc chương trình: hết ngày 04/12/2026
         }
     },
 
