@@ -184,22 +184,23 @@ const siteData = {
 
     // Products
     products: [
-        // {
-        //     id: "special-offer",
-        //     name: "COMBO ĐOÀN VIÊN - TẾT TRUNG THU",
-        //     originalPrice: 836500,
-        //     priceValue: 597500,
-        //     priceDisplay: "597.500đ",
-        //     specs: [
-        //         "✓ MUA 5 TẶNG 2",
-        //         "✓ Miễn phí ship toàn quốc",
-        //         "✓ 7 hộp x 12 quả (~7.100đ/quả)",
-        //         "✓ Bảo hành 1 đổi 1 (lỗi do vận chuyển)"
-        //     ],
-        //     highlightSpec: true,
-        //     image: "source/event-trungthu.jpg",
-        //     featured: true // ⭐ Set true để làm sản phẩm nổi bật
-        // },
+        {
+            id: "special-offer",
+            name: "COMBO CHÀO THÁNG 12",
+            originalPrice: 478000,
+            priceValue: 358500,
+            priceDisplay: "358.500đ",
+            specs: [
+                "✓ MUA 3 TẶNG 1",
+                // "✓ Miễn phí ship toàn quốc",
+                "✓ 4 hộp x 12 quả (~7.100đ/quả)",
+                "✓ Tặng kèm 1 Túi Bột Ớt SADU (50g)",
+                "✓ Bảo hành 1 đổi 1 (lỗi do vận chuyển)"
+            ],
+            highlightSpec: true,
+            image: "source/khuyen-mai.png",
+            featured: true // ⭐ Set true để làm sản phẩm nổi bật
+        },
 
         {
             id: "6-hop",
@@ -217,36 +218,36 @@ const siteData = {
             image: "source/combo-6hop.webp",
             featured: false
         },
-        {
-            id: "3-hop",
-            name: "COMBO 3 HỘP TẶNG 1 HỘP",
-            originalPrice: 478000,
-            priceValue: 358500,
-            priceDisplay: "358.500đ",
-            specs: [
-                "✓ 4 hộp x 12 quả (~ 7.500đ/quả)",
-                "✓ Miễn phí ship toàn quốc",
-                "✓ Bảo hành 1 đổi 1 (lỗi do vận chuyển)"
-            ],
-            highlightSpec: true,
-            image: "source/combo-3hop.webp",
-            featured: true // ⭐ Set true để làm sản phẩm nổi bật
-        },
-        {
-            id: "1-hop",
-            name: "1 HỘP TRỨNG GÀ THẢO DƯỢC SADU",
-            originalPrice: 0,
-            priceValue: 119500,
-            priceDisplay: "119.500đ",
-            specs: [
-                "✓ 1 hộp 12 quả",
-                "✓ Phụ thu 30.000đ tiền ship",
-                "✓ Bảo hành 1 đổi 1 (lỗi do vận chuyển)"
-            ],
-            highlightSpec: true,
-            image: "source/1-hop.webp",
-            featured: false // ⭐ Set true để làm sản phẩm nổi bật
-        },
+        // {
+        //     id: "3-hop",
+        //     name: "COMBO 3 HỘP TẶNG 1 HỘP",
+        //     originalPrice: 478000,
+        //     priceValue: 358500,
+        //     priceDisplay: "358.500đ",
+        //     specs: [
+        //         "✓ 4 hộp x 12 quả (~ 7.500đ/quả)",
+        //         "✓ Miễn phí ship toàn quốc",
+        //         "✓ Bảo hành 1 đổi 1 (lỗi do vận chuyển)"
+        //     ],
+        //     highlightSpec: true,
+        //     image: "source/combo-3hop.webp",
+        //     featured: true // ⭐ Set true để làm sản phẩm nổi bật
+        // },
+        // {
+        //     id: "1-hop",
+        //     name: "1 HỘP TRỨNG GÀ THẢO DƯỢC SADU",
+        //     originalPrice: 0,
+        //     priceValue: 119500,
+        //     priceDisplay: "119.500đ",
+        //     specs: [
+        //         "✓ 1 hộp 12 quả",
+        //         "✓ Phụ thu 30.000đ tiền ship",
+        //         "✓ Bảo hành 1 đổi 1 (lỗi do vận chuyển)"
+        //     ],
+        //     highlightSpec: true,
+        //     image: "source/1-hop.webp",
+        //     featured: false // ⭐ Set true để làm sản phẩm nổi bật
+        // },
 
 
         // {
@@ -397,6 +398,19 @@ const siteData = {
 
     // Customers for Alert Notification
     customers: [
+        // === COMBO CHÀO THÁNG 12 (ƯU ĐÃI MỚI NHẤT) ===
+        { name: 'Nguyễn Mai Anh', location: 'Hà Nội', product: 'COMBO CHÀO THÁNG 12' },
+        { name: 'Trần Tuấn Kiệt', location: 'TP. Hồ Chí Minh', product: 'COMBO CHÀO THÁNG 12' },
+        { name: 'Hoàng Phương Thảo', location: 'Đà Nẵng', product: 'COMBO CHÀO THÁNG 12' },
+        { name: 'Vũ Minh Trí', location: 'Hải Phòng', product: 'COMBO CHÀO THÁNG 12' },
+        { name: 'Lê Bích Ngọc', location: 'Hà Nội', product: 'COMBO CHÀO THÁNG 12' },
+        { name: 'Đặng Thanh Hương', location: 'Bắc Ninh', product: 'COMBO CHÀO THÁNG 12' },
+        { name: 'Phạm Trọng Hiếu', location: 'Quảng Ninh', product: 'COMBO CHÀO THÁNG 12' },
+        { name: 'Bùi Thu Trang', location: 'TP. Hồ Chí Minh', product: 'COMBO CHÀO THÁNG 12' },
+        { name: 'Đỗ Hoàng Yến', location: 'Cần Thơ', product: 'COMBO CHÀO THÁNG 12' },
+        { name: 'Ngô Quốc Bảo', location: 'Bình Dương', product: 'COMBO CHÀO THÁNG 12' },
+        { name: 'Trịnh Thùy Dung', location: 'Nghệ An', product: 'COMBO CHÀO THÁNG 12' },
+        { name: 'Lương Đình Khang', location: 'Hà Nội', product: 'COMBO CHÀO THÁNG 12' },
         // === COMBO 6 HỘP TẶNG 2 HỘP - TẶNG 1 HỘP TRÀ ===
         { name: 'Nguyễn Thị Hương', location: 'Hà Nội', product: 'COMBO 6 HỘP TẶNG 2 HỘP - TẶNG 1 HỘP TRÀ (100G)' },
         { name: 'Trần Mỹ Linh', location: 'TP. Hồ Chí Minh', product: 'COMBO 6 HỘP TẶNG 2 HỘP - TẶNG 1 HỘP TRÀ (100G)' },
