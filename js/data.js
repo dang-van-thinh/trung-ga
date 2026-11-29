@@ -193,7 +193,7 @@ const siteData = {
             specs: [
                 "✓ MUA 3 TẶNG 1",
                 // "✓ Miễn phí ship toàn quốc",
-                "✓ 4 hộp x 12 quả (~7.100đ/quả)",
+                "✓ 4 hộp x 12 quả (~7.500đ/quả)",
                 "✓ Tặng kèm 1 Túi Bột Ớt SADU (50g)",
                 "✓ Bảo hành 1 đổi 1 (lỗi do vận chuyển)"
             ],
