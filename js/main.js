@@ -8,37 +8,6 @@ const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbydXaQ4jDY7mX
 const App = {
 
     // ============================================
-    // COUNTER ANIMATION
-    // ============================================
-    animateCounters: () => {
-        const counters = document.querySelectorAll('.statistic-number');
-
-        counters.forEach(counter => {
-            const targetText = counter.getAttribute('data-target');
-            // Extract number from target (e.g., "5,000+" -> 5000)
-            const targetNumber = parseInt(targetText.replace(/[^0-9]/g, ''));
-            const suffix = targetText.replace(/[0-9,]/g, '');
-            const duration = 2000; // 2 seconds
-            const step = targetNumber / (duration / 16); // 60fps
-            let current = 0;
-
-            const updateCounter = () => {
-                current += step;
-                if (current < targetNumber) {
-                    // Format with commas
-                    const formatted = Math.floor(current).toLocaleString('vi-VN');
-                    counter.textContent = formatted + suffix;
-                    requestAnimationFrame(updateCounter);
-                } else {
-                    counter.textContent = targetText;
-                }
-            };
-
-            updateCounter();
-        });
-    },
-
-    // ============================================
     // GA4 TRACKING HELPER — P2-3
     // ============================================
     trackGA4: (eventName, params = {}) => {
@@ -57,9 +26,11 @@ const App = {
     // ============================================
     alertIndex: 0,
     alertTimeout: null,
+    alertDismissed: false,
 
     showCustomerAlert: () => {
-        const customer = siteData.customers[App.alertIndex];
+        if (App.alertDismissed || !siteData.customers?.length) return;
+        const customer = siteData.customers[App.alertIndex % siteData.customers.length];
         const alertEl = document.getElementById('customAlert');
         if (!alertEl) return;
 
@@ -79,6 +50,7 @@ const App = {
 
         alertEl.classList.remove('hide');
         setTimeout(() => {
+            if (App.alertDismissed) return;
             alertEl.classList.add('show');
             if (bar) bar.classList.add('running');
         }, 10);
@@ -86,8 +58,9 @@ const App = {
         clearTimeout(App.alertTimeout);
         App.alertTimeout = setTimeout(() => {
             App.hideCustomerAlert();
+            if (App.alertDismissed) return;
             App.alertIndex = (App.alertIndex + 1) % siteData.customers.length;
-            setTimeout(App.showCustomerAlert, 12000);
+            App.alertTimeout = setTimeout(App.showCustomerAlert, 12000);
         }, 5000);
     },
 
@@ -99,10 +72,9 @@ const App = {
     },
 
     closeCustomerAlert: () => {
+        App.alertDismissed = true;
         App.hideCustomerAlert();
         clearTimeout(App.alertTimeout);
-        App.alertIndex = (App.alertIndex + 1) % siteData.customers.length;
-        setTimeout(App.showCustomerAlert, 5000);
     },
 
     // ============================================
@@ -128,7 +100,7 @@ const App = {
     // ============================================
     locationLoadingPromise: null,
     ensureLocationsLoaded: async () => {
-        if (typeof loadLocations === 'function' && window.locationsData && Object.keys(window.locationsData).length > 0) {
+        if (typeof loadLocations === 'function' && typeof locationsData !== 'undefined' && locationsData && Object.keys(locationsData).length > 0) {
             return true;
         }
         if (App.locationLoadingPromise) {
@@ -208,6 +180,7 @@ const App = {
     // ORDER SECTION & MODAL
     // ============================================
     openOrderModal: (productIndex = 0) => {
+        App.restoreNavToHeader();
         // Tự động nạp dữ liệu Tỉnh/Huyện/Xã ngay khi nhấp Đặt Mua
         App.ensureLocationsLoaded();
 
@@ -266,13 +239,14 @@ const App = {
 
         const rawPrice = (orderData.totalPrice || '').replace(/[^\d]/g, '');
 
-        // Kích hoạt Advanced Matching để tăng điểm Event Match Quality (EMQ)
+        // Manual Advanced Matching: Meta requires digits-only phone with country code (84...) and lowercase name
         if (orderData.phone || orderData.name) {
-            const cleanPhone = (orderData.phone || '').replace(/[^\d+]/g, '');
-            fbq('init', '1668129411185900', {
-                ph: cleanPhone,
-                fn: orderData.name || ''
-            });
+            const digitsOnly = (orderData.phone || '').replace(/\D/g, '');
+            const intlPhone = digitsOnly.startsWith('0') ? '84' + digitsOnly.slice(1) : digitsOnly;
+            const userData = { country: 'vn' };
+            if (intlPhone) userData.ph = intlPhone;
+            if (orderData.name) userData.fn = orderData.name.trim().toLowerCase();
+            fbq('init', '1668129411185900', userData);
         }
 
         fbq('track', 'Purchase', {
@@ -636,7 +610,7 @@ const App = {
                     'error',
                     isTimeout ? 'Kết nối mạng phản hồi chậm' : 'Đặt hàng không thành công',
                     isTimeout
-                        ? 'Hệ thống đã lưu lại thông tin đơn hàng của bạn. Chúng tôi sẽ gọi lại xác nhận ngay! Bạn cũng có thể gọi hotline 1900 8952 để được hỗ trợ tức thì.'
+                        ? 'Yêu cầu gửi đơn bị quá thời gian chờ nên có thể chưa đến được hệ thống. Thông tin bạn nhập vẫn còn nguyên trên form — vui lòng bấm đặt lại hoặc gọi hotline 1900 8952 để được hỗ trợ ngay.'
                         : 'Có lỗi xảy ra khi gửi đơn hàng. Vui lòng thử lại hoặc gọi hotline: 1900 8952. Thông tin bạn vừa nhập vẫn được giữ nguyên trong form.'
                 );
             })
@@ -676,6 +650,25 @@ const App = {
 
     lastMenuToggleTime: 0,
 
+    restoreNavToHeader: () => {
+        const nav = document.querySelector('.nav-menu');
+        const headerContainer = document.querySelector('header .header-container');
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        if (!nav) return;
+
+        nav.classList.remove('mobile-active');
+        ['position', 'top', 'left', 'right', 'width', 'z-index'].forEach(prop => {
+            nav.style.removeProperty(prop);
+        });
+        if (headerContainer && nav.parentElement !== headerContainer) {
+            if (mobileMenuBtn && mobileMenuBtn.parentElement === headerContainer) {
+                headerContainer.insertBefore(nav, mobileMenuBtn);
+            } else {
+                headerContainer.appendChild(nav);
+            }
+        }
+    },
+
     toggleMenu: (e) => {
         if (e) {
             if (typeof e.preventDefault === 'function') e.preventDefault();
@@ -688,19 +681,16 @@ const App = {
         const header = document.querySelector('header');
         let nav = document.querySelector('.nav-menu');
 
-        // Move nav-menu to document.body (escape header stacking context and overflow clipping)
-        if (nav && nav.parentElement !== document.body) {
-            document.body.appendChild(nav);
-        }
-
         if (nav && header) {
             const isActive = nav.classList.contains('mobile-active');
             if (isActive) {
-                nav.classList.remove('mobile-active');
+                App.restoreNavToHeader();
             } else {
-                // Calculate exact position below header using getBoundingClientRect
+                // Escape header stacking context/overflow clipping while mobile drawer is open
+                if (nav.parentElement !== document.body) {
+                    document.body.appendChild(nav);
+                }
                 const rect = header.getBoundingClientRect();
-                // Use setProperty with 'important' to guarantee JS wins over any CSS !important
                 nav.style.setProperty('position', 'fixed', 'important');
                 nav.style.setProperty('top', rect.bottom + 'px', 'important');
                 nav.style.setProperty('left', '0', 'important');
@@ -746,7 +736,10 @@ const App = {
         overlay.classList.add('is-open');
         document.body.style.overflow = 'hidden';
 
-        // Keyboard navigation
+        // Keyboard navigation (remove any stale handler before adding)
+        if (document._lightboxKeyHandler) {
+            document.removeEventListener('keydown', document._lightboxKeyHandler);
+        }
         document._lightboxKeyHandler = (e) => {
             if (e.key === 'ArrowRight' || e.key === 'ArrowDown') App.lightboxNext();
             else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') App.lightboxPrev();
@@ -754,17 +747,20 @@ const App = {
         };
         document.addEventListener('keydown', document._lightboxKeyHandler);
 
-        // Touch swipe support
-        overlay.addEventListener('touchstart', (e) => {
-            App._lightbox.touchStartX = e.touches[0].clientX;
-        }, { passive: true });
-        overlay.addEventListener('touchend', (e) => {
-            const diff = App._lightbox.touchStartX - e.changedTouches[0].clientX;
-            if (Math.abs(diff) > 50) {
-                if (diff > 0) App.lightboxNext();
-                else App.lightboxPrev();
-            }
-        }, { passive: true });
+        // Bind touch swipe listeners once per page load
+        if (!overlay.dataset.touchBound) {
+            overlay.dataset.touchBound = '1';
+            overlay.addEventListener('touchstart', (e) => {
+                App._lightbox.touchStartX = e.touches[0].clientX;
+            }, { passive: true });
+            overlay.addEventListener('touchend', (e) => {
+                const diff = App._lightbox.touchStartX - e.changedTouches[0].clientX;
+                if (Math.abs(diff) > 50) {
+                    if (diff > 0) App.lightboxNext();
+                    else App.lightboxPrev();
+                }
+            }, { passive: true });
+        }
     },
 
     closeLightbox: () => {
@@ -854,28 +850,35 @@ const App = {
 
         if (provinceEl) provinceEl.value = '';
         if (districtEl) {
+            districtEl.innerHTML = '<option value="">-- Chọn Quận/Huyện --</option>';
             districtEl.value = '';
             districtEl.disabled = true;
         }
         if (wardEl) {
+            wardEl.innerHTML = '<option value="">-- Chọn Phường/Xã --</option>';
             wardEl.value = '';
             wardEl.disabled = true;
+        }
+
+        if (typeof syncSearchableSelect === 'function') {
+            ['province', 'district', 'ward'].forEach(id => syncSearchableSelect(id));
+            return;
         }
 
         const searchableSelects = document.querySelectorAll('.searchable-select');
         searchableSelects.forEach(select => {
             const label = select.querySelector('.searchable-select-label');
-            if (label) {
-                const target = select.dataset.target;
-                if (target === 'province') {
-                    label.textContent = '-- Chọn Tỉnh/Thành Phố --';
-                } else if (target === 'district') {
-                    label.textContent = '-- Chọn Quận/Huyện --';
-                    select.classList.add('is-disabled');
-                } else if (target === 'ward') {
-                    label.textContent = '-- Chọn Phường/Xã --';
-                    select.classList.add('is-disabled');
-                }
+            const trigger = select.querySelector('.searchable-select-trigger');
+            const input = select.querySelector('.searchable-select-input');
+            const target = select.dataset.target;
+            select.classList.remove('is-open');
+            if (target === 'province') {
+                if (label) label.textContent = '-- Chọn Tỉnh/Thành Phố --';
+            } else if (target === 'district' || target === 'ward') {
+                if (label) label.textContent = target === 'district' ? '-- Chọn Quận/Huyện --' : '-- Chọn Phường/Xã --';
+                select.classList.add('is-disabled');
+                if (trigger) trigger.disabled = true;
+                if (input) { input.disabled = true; input.value = ''; }
             }
         });
     },
@@ -969,7 +972,8 @@ const App = {
         };
 
         updateCountdown();
-        setInterval(updateCountdown, 1000);
+        clearInterval(App._specialCountdownInterval);
+        App._specialCountdownInterval = setInterval(updateCountdown, 1000);
     },
 
     // ============================================
@@ -1018,7 +1022,8 @@ const App = {
         };
 
         update();
-        setInterval(update, 1000);
+        clearInterval(App._productCountdownInterval);
+        App._productCountdownInterval = setInterval(update, 1000);
     },
 
     // ============================================
@@ -1072,7 +1077,7 @@ const App = {
             if (daysEl) {
                 if (days >= 1) {
                     daysEl.style.display = '';
-                    daysEl.textContent = String(days).padStart(2, '0');
+                    daysEl.textContent = `${String(days).padStart(2, '0')} ngày`;
                 } else {
                     daysEl.style.display = 'none';
                 }
@@ -1084,7 +1089,8 @@ const App = {
         };
 
         update();
-        setInterval(update, 1000);
+        clearInterval(App._qoCountdownInterval);
+        App._qoCountdownInterval = setInterval(update, 1000);
     },
 
     // ============================================
@@ -1236,7 +1242,7 @@ const App = {
 
         // Close searchable selects when clicking outside
         document.addEventListener('click', (e) => {
-            if (!e.target.closest('.searchable-select')) {
+            if (!e.target.closest('.searchable-select') && typeof closeAllSearchableSelects === 'function') {
                 closeAllSearchableSelects();
             }
         });
@@ -1266,18 +1272,17 @@ const App = {
             });
         }
 
-        // GA4: form_start — bắn 1 lần khi user bắt đầu điền form — P2-3
-        const nameInput = document.getElementById('name');
-        if (nameInput) {
-            const onFormStart = () => {
-                App.trackGA4('form_start', {
-                    form_id: 'orderForm'
-                });
-                nameInput.removeEventListener('focus', onFormStart);
-                nameInput.removeEventListener('click', onFormStart);
+        // GA4: form_start — chỉ bắn khi user thực sự nhập/chọn dữ liệu (tránh false-positive từ focus tự động của CTA)
+        const orderForm = document.getElementById('orderForm');
+        if (orderForm) {
+            const onFormStart = (e) => {
+                if (!e.isTrusted) return;
+                App.trackGA4('form_start', { form_id: 'orderForm' });
+                orderForm.removeEventListener('input', onFormStart);
+                orderForm.removeEventListener('change', onFormStart);
             };
-            nameInput.addEventListener('focus', onFormStart);
-            nameInput.addEventListener('click', onFormStart);
+            orderForm.addEventListener('input', onFormStart);
+            orderForm.addEventListener('change', onFormStart);
         }
 
         // Mobile menu toggle button listener
@@ -1293,7 +1298,7 @@ const App = {
             if (!e.target.closest('header') && !e.target.closest('.nav-menu')) {
                 const nav = document.querySelector('.nav-menu');
                 if (nav && nav.classList.contains('mobile-active')) {
-                    nav.classList.remove('mobile-active');
+                    App.restoreNavToHeader();
                 }
             }
         });
@@ -1301,8 +1306,7 @@ const App = {
         // Mobile menu close on link click
         document.addEventListener('click', (e) => {
             if (e.target.closest('.nav-menu a')) {
-                const nav = document.querySelector('.nav-menu');
-                if (nav) nav.classList.remove('mobile-active');
+                App.restoreNavToHeader();
             }
         });
 
@@ -1325,9 +1329,14 @@ const App = {
             updateHeaderBg();
         }
 
-        // Keep body padding in sync with header height
+        // Keep body padding in sync with header height and restore desktop nav on resize
         App.syncBodyPaddingWithHeader();
-        window.addEventListener('resize', () => App.syncBodyPaddingWithHeader());
+        window.addEventListener('resize', () => {
+            if (window.innerWidth > 768) {
+                App.restoreNavToHeader();
+            }
+            App.syncBodyPaddingWithHeader();
+        });
 
         // Scroll to top button visibility
         const scrollTopBtn = document.getElementById('scrollTop');

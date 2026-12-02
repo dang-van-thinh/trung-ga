@@ -75,11 +75,11 @@ const siteData = {
         herbs: [
             { name: 'Cà Gai Leo', benefit: 'Hỗ trợ gan, giải độc tự nhiên', image: "source/herbals/cagaileo.jpg", imageAlt: 'Nguyên liệu Cà Gai Leo' },
             { name: 'Xạ Đen', benefit: 'Tăng đề kháng, chống oxy hóa', image: "source/herbals/xa-den.jpg", imageAlt: 'Nguyên liệu Xạ Đen' },
-            { name: 'Đinh Lăng', benefit: 'Bổ khí huyết, tăng sức sống', image: "source/herbals/dinh-lang.jpg", imageAlt: 'Nguyên liệu Đinh Lăng' },
-            { name: 'Khôi Đốm', benefit: 'Kháng viêm, bảo vệ đường tiêu hóa', image: "source/herbals/khoi-dom.png", imageAlt: 'Nguyên liệu Khôi Đốm' },
+            { name: 'Đinh Lăng', benefit: 'Bổ khí huyết, tăng sức sống', image: "source/herbals/dinh-lang.webp", imageAlt: 'Nguyên liệu Đinh Lăng' },
+            { name: 'Khôi Đốm', benefit: 'Kháng viêm, bảo vệ đường tiêu hóa', image: "source/herbals/khoi-dom.webp", imageAlt: 'Nguyên liệu Khôi Đốm' },
             { name: 'Ngô Sơn La', benefit: 'Nguồn tinh bột sạch từ vùng cao', image: "source/herbals/ngo.jpg", imageAlt: 'Nguyên liệu Ngô Sơn La' },
-            { name: 'Cám Gạo Tươi', benefit: 'Vitamin E tự nhiên, dưỡng lòng đỏ', image: "source/herbals/cam-gao.jpg", imageAlt: 'Nguyên liệu Cám Gạo Tươi' },
-            { name: 'Khô Đậu Tương', benefit: 'Protein thực vật, không cholesterol xấu', image: "source/herbals/kho-dau-tuong.png", imageAlt: 'Nguyên liệu Khô Đậu Tương' },
+            { name: 'Cám Gạo Tươi', benefit: 'Vitamin E tự nhiên, dưỡng lòng đỏ', image: "source/herbals/cam-gao.webp", imageAlt: 'Nguyên liệu Cám Gạo Tươi' },
+            { name: 'Khô Đậu Tương', benefit: 'Protein thực vật, không cholesterol xấu', image: "source/herbals/kho-dau-tuong.webp", imageAlt: 'Nguyên liệu Khô Đậu Tương' },
             { name: '+ 6 Thảo Dược Khác', benefit: 'Bổ sung khoáng chất & premix tự nhiên', image: "source/thuc-an.webp", imageAlt: 'Nguyên liệu thảo dược khác' }
         ],
         gridBackground: ''  // [THAY] ảnh làm background cho herb grid
@@ -198,7 +198,7 @@ const siteData = {
                 "✓ Bảo hành 1 đổi 1 (lỗi do vận chuyển)"
             ],
             highlightSpec: true,
-            image: "source/khuyen-mai.png",
+            image: "source/khuyen-mai.webp",
             featured: true // ⭐ Set true để làm sản phẩm nổi bật
         },
 
@@ -269,55 +269,21 @@ const siteData = {
 
     ],
 
-    // Testimonials
-    testimonials: [
-        {
-            name: 'Chị Hương',
-            role: 'Mẹ bầu tháng 7 — Hà Nội',
-            avatar: 'source/avatar-1.jpg',
-            content: 'Ban đầu mình cũng phân vân vì giá cao hơn trứng thường. Nhưng nhìn lòng đỏ cam sậm, sánh đặc thế này là biết ngay khác biệt rồi. Bác sĩ cũng nói cholesterol trong máu mình ổn định dù ăn trứng mỗi ngày. Xứng đáng từng đồng!'
-        },
-        {
-            name: 'Chị Linh',
-            role: 'Mẹ bỉm sữa — Con 3 tháng',
-            avatar: 'source/avatar-2.jpg',
-            content: 'Sau sinh mình ăn rất nhiều trứng để có sữa. Chọn SADU vì không dám đánh cược sức khỏe của con bằng trứng không rõ nguồn gốc. Sữa nhiều hơn hẳn, con tăng cân đều. Đắt hơn một chút nhưng ngủ ngon hơn nhiều!'
-        },
-        {
-            name: 'Anh Long',
-            role: 'Kỹ sư — Khách hàng 8 tháng',
-            avatar: 'source/avatar-4.jpg',
-            content: 'Mình là người kỹ tính về thực phẩm, đọc kỹ thành phần trước khi mua. SADU là lần đầu tiên mình thấy một thương hiệu trứng dám liệt kê đầy đủ 13 loại thảo dược và con số cholesterol cụ thể. Không cần quảng cáo nhiều — sự minh bạch đó đã đủ thuyết phục tôi rồi.'
-        },
-        {
-            name: 'Chị Bích',
-            role: 'Ăn chay — TP. HCM',
-            avatar: 'source/avatar-5.jpg',
-            content: 'Gia đình mình ăn chay 10 ngày mỗi tháng. Tìm mãi mới thấy trứng nuôi hoàn toàn bằng thực vật và thảo dược như SADU. Cả nhà an tâm, không lo tồn dư thuốc. Đây là loại trứng duy nhất mình tin dùng.'
-        },
-        {
-            name: 'Chị Minh',
-            role: 'Mẹ trẻ — Con 2 tuổi',
-            avatar: 'source/avatar-3.jpg',
-            content: 'Hai năm dùng SADU, chưa một lần phải lo về chất lượng. Con mình ăn trứng mỗi ngày, khỏe mạnh và phát triển tốt. Với mình, trả thêm vài nghìn mỗi quả để không phải lo — đó là khoản đầu tư xứng đáng nhất cho con.'
-        }
-    ],
-
     // Customer Feedback Images (Masonry Gallery)
     feedbackImages: [
         { src: 'source/fb1.webp', alt: 'Khách hàng hài lòng 1' },
         { src: 'source/fb2.webp', alt: 'Khách hàng hài lòng 2' },
         { src: 'source/fb3.webp', alt: 'Khách hàng hài lòng 3' },
         { src: 'source/fb4.webp', alt: 'Khách hàng hài lòng 4' },
-        { src: 'source/fb5.webp', alt: 'Khách hàng hài lòng 4' },
-        { src: 'source/fb7.webp', alt: 'Khách hàng hài lòng 4' },
-        { src: 'source/fb9.webp', alt: 'Khách hàng hài lòng 4' },
-        { src: 'source/fb10.webp', alt: 'Khách hàng hài lòng 4' },
-        { src: 'source/fb11.webp', alt: 'Khách hàng hài lòng 4' },
-        { src: 'source/fb13.webp', alt: 'Khách hàng hài lòng 4' },
-        { src: 'source/fb14.webp', alt: 'Khách hàng hài lòng 4' },
-        { src: 'source/fb15.webp', alt: 'Khách hàng hài lòng 4' },
-        { src: 'source/fb16.webp', alt: 'Khách hàng hài lòng 4' },
+        { src: 'source/fb5.webp', alt: 'Khách hàng hài lòng 5' },
+        { src: 'source/fb7.webp', alt: 'Khách hàng hài lòng 6' },
+        { src: 'source/fb9.webp', alt: 'Khách hàng hài lòng 7' },
+        { src: 'source/fb10.webp', alt: 'Khách hàng hài lòng 8' },
+        { src: 'source/fb11.webp', alt: 'Khách hàng hài lòng 9' },
+        { src: 'source/fb13.webp', alt: 'Khách hàng hài lòng 10' },
+        { src: 'source/fb14.webp', alt: 'Khách hàng hài lòng 11' },
+        { src: 'source/fb15.webp', alt: 'Khách hàng hài lòng 12' },
+        { src: 'source/fb16.webp', alt: 'Khách hàng hài lòng 13' },
     ],
 
     // FAQ
@@ -348,7 +314,7 @@ const siteData = {
         },
         {
             question: 'Có hỗ trợ khách hàng 24/7 không?',
-            answer: 'Có, chúng tôi có đội hỗ trợ khách hàng 24/7. Bạn có thể liên hệ qua Hotline: 1900 8952, Email: nongnghiepcncthanglong@gmail.com hoặc nhắn tin qua fanpage Trứng Gà Thảo Dươc SADU.'
+            answer: 'Có, chúng tôi có đội hỗ trợ khách hàng 24/7. Bạn có thể liên hệ qua Hotline: 1900 8952, Email: nongnghiepcncthanglong@gmail.com hoặc nhắn tin qua fanpage Trứng Gà Thảo Dược SADU.'
         }
     ],
 
@@ -422,6 +388,7 @@ const siteData = {
         { name: 'Cao Thị Minh', location: 'TP. Hồ Chí Minh', product: 'COMBO 6 HỘP TẶNG 2 HỘP - TẶNG 1 HỘP TRÀ (100G)' },
         { name: 'Tống Công Dũng', location: 'Bình Dương', product: 'COMBO 6 HỘP TẶNG 2 HỘP - TẶNG 1 HỘP TRÀ (100G)' },
 
+        /* Tạm ẩn các đơn của gói đang tắt (mở lại cùng với products[] khi bán lại)
         // === COMBO 3 HỘP TẶNG 1 HỘP ===
         { name: 'Lê Hoàng Nam', location: 'Đà Nẵng', product: 'COMBO 3 HỘP TẶNG 1 HỘP' },
         { name: 'Vũ Quỳnh Anh', location: 'Cần Thơ', product: 'COMBO 3 HỘP TẶNG 1 HỘP' },
@@ -457,6 +424,7 @@ const siteData = {
         { name: 'Nguyễn Quỳnh Nga', location: 'Hà Nội', product: '1 HỘP TRỨNG GÀ THẢO DƯỢC SADU' },
         { name: 'Lê Thị Kim Oanh', location: 'Bình Dương', product: '1 HỘP TRỨNG GÀ THẢO DƯỢC SADU' },
         { name: 'Dương Thị Hồng', location: 'Vĩnh Phúc', product: '1 HỘP TRỨNG GÀ THẢO DƯỢC SADU' },
+        */
     ],
 
     // Countdown Timer cho Quick Offer
@@ -481,7 +449,7 @@ const siteData = {
         description: 'Nhân dịp kỷ niệm 10 năm thành lập, SADU dành tặng chương trình ưu đãi đặc biệt chưa từng có! Chỉ áp dụng đến <strong>hết ngày 07/06/2026</strong>.', // [THAY]
 
         // --- Hình ảnh ---
-        image: 'source/banner-special.webp',     // [THAY] ảnh minh họa chương trình
+        image: 'source/san-pham.webp',           // [THAY] ảnh minh họa chương trình
         imageAlt: 'Chương trình đặc biệt SADU', // [THAY]
         highlightText: 'CHỈ 100 SUẤT ĐẦU TIÊN',// [THAY] text nổi bật trên ảnh (bỏ trống nếu không cần)
 
@@ -532,7 +500,7 @@ const siteData = {
                 description: 'Đơn hàng trong nội thành Hà Nội được chính shipper của SADU đảm nhận — không qua trung gian, không lo va đập ngoài tầm kiểm soát.',
                 points: [
                     'Shipper nội bộ SADU, được đào tạo xử lý hàng dễ vỡ',
-                    'Giao trong 1–2 ngày kể từ khi xác nhận đơn ()',
+                    'Giao trong 1–2 ngày kể từ khi xác nhận đơn',
                     'Liên hệ trực tiếp ngay khi có vấn đề phát sinh'
                 ],
                 image: 'source/ship-ha-noi.webp',

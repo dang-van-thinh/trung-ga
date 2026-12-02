@@ -658,34 +658,6 @@ const Components = {
         `;
     },
 
-    // Render Testimonials Section
-    renderTestimonials: () => {
-        const testimonials = document.getElementById('testimonials');
-        const { testimonials: testimonialList } = siteData;
-
-        testimonials.className = 'testimonials';
-        testimonials.innerHTML = `
-            <div id="testimonials-section-container">
-                <h2>ĐÁNH GIÁ TỪ KHÁCH HÀNG</h2>
-                <div class="testimonials-container">
-                    ${testimonialList.map(item => `
-                        <div class="testimonial-card">
-                            <div class="stars">★★★★★</div>
-                            <p class="testimonial-text">"${item.content}"</p>
-                            <div class="testimonial-author">
-                                <img src="${item.avatar}" alt="${item.name}" class="author-avatar" loading="lazy">
-                                <div class="author-info">
-                                    <h4>${item.name}</h4>
-                                    <p>${item.role}</p>
-                                </div>
-                            </div>
-                        </div>
-                    `).join('')}
-                </div>
-            </div>
-        `;
-    },
-
     // Render FAQ Section
     renderFAQ: () => {
         const faq = document.getElementById('faq');
@@ -812,10 +784,7 @@ const Components = {
                     <div>
                         <strong>${product.name}</strong>
                         <p>${product.priceDisplay}</p>
-                        <small>${product.specs[0]}</small> <br>
-                        <small>${product.specs[1]}</small> <br>
-                        ${product.id == "special-offer" ? `<small>${product.specs[2]}</small>` : ''}
-                        
+                        ${(product.specs || []).slice(0, 3).map(spec => `<small>${spec}</small>`).join('<br>')}
                     </div>
                 </label>
             `).join('')}
@@ -996,10 +965,6 @@ const Components = {
                 </div>
             </div>
         `;
-
-        if (typeof App !== 'undefined' && App.startQuickOfferCountdown) {
-            setTimeout(() => App.startQuickOfferCountdown(), 50);
-        }
     },
 
     // Render Final CTA Section
