@@ -184,23 +184,23 @@ const siteData = {
 
     // Products
     products: [
-        {
-            id: "special-offer",
-            name: "COMBO CHÀO THÁNG 12",
-            originalPrice: 478000,
-            priceValue: 358500,
-            priceDisplay: "358.500đ",
-            specs: [
-                "✓ MUA 3 TẶNG 1",
-                // "✓ Miễn phí ship toàn quốc",
-                "✓ 4 hộp x 12 quả (~7.500đ/quả)",
-                "✓ Tặng kèm 1 Túi Bột Ớt SADU (50g)",
-                "✓ Bảo hành 1 đổi 1 (lỗi do vận chuyển)"
-            ],
-            highlightSpec: true,
-            image: "source/khuyen-mai.webp",
-            featured: true // ⭐ Set true để làm sản phẩm nổi bật
-        },
+        // {
+        //     id: "special-offer",
+        //     name: "COMBO CHÀO THÁNG 12",
+        //     originalPrice: 478000,
+        //     priceValue: 358500,
+        //     priceDisplay: "358.500đ",
+        //     specs: [
+        //         "✓ MUA 3 TẶNG 1",
+        //         // "✓ Miễn phí ship toàn quốc",
+        //         "✓ 4 hộp x 12 quả (~7.500đ/quả)",
+        //         "✓ Tặng kèm 1 Túi Bột Ớt SADU (50g)",
+        //         "✓ Bảo hành 1 đổi 1 (lỗi do vận chuyển)"
+        //     ],
+        //     highlightSpec: true,
+        //     image: "source/khuyen-mai.webp",
+        //     featured: true // ⭐ Set true để làm sản phẩm nổi bật
+        // },
 
         {
             id: "6-hop",
@@ -218,36 +218,36 @@ const siteData = {
             image: "source/combo-6hop.webp",
             featured: false
         },
-        // {
-        //     id: "3-hop",
-        //     name: "COMBO 3 HỘP TẶNG 1 HỘP",
-        //     originalPrice: 478000,
-        //     priceValue: 358500,
-        //     priceDisplay: "358.500đ",
-        //     specs: [
-        //         "✓ 4 hộp x 12 quả (~ 7.500đ/quả)",
-        //         "✓ Miễn phí ship toàn quốc",
-        //         "✓ Bảo hành 1 đổi 1 (lỗi do vận chuyển)"
-        //     ],
-        //     highlightSpec: true,
-        //     image: "source/combo-3hop.webp",
-        //     featured: true // ⭐ Set true để làm sản phẩm nổi bật
-        // },
-        // {
-        //     id: "1-hop",
-        //     name: "1 HỘP TRỨNG GÀ THẢO DƯỢC SADU",
-        //     originalPrice: 0,
-        //     priceValue: 119500,
-        //     priceDisplay: "119.500đ",
-        //     specs: [
-        //         "✓ 1 hộp 12 quả",
-        //         "✓ Phụ thu 30.000đ tiền ship",
-        //         "✓ Bảo hành 1 đổi 1 (lỗi do vận chuyển)"
-        //     ],
-        //     highlightSpec: true,
-        //     image: "source/1-hop.webp",
-        //     featured: false // ⭐ Set true để làm sản phẩm nổi bật
-        // },
+        {
+            id: "3-hop",
+            name: "COMBO 3 HỘP TẶNG 1 HỘP",
+            originalPrice: 478000,
+            priceValue: 358500,
+            priceDisplay: "358.500đ",
+            specs: [
+                "✓ 4 hộp x 12 quả (~ 7.500đ/quả)",
+                "✓ Miễn phí ship toàn quốc",
+                "✓ Bảo hành 1 đổi 1 (lỗi do vận chuyển)"
+            ],
+            highlightSpec: true,
+            image: "source/combo-3hop.webp",
+            featured: true // ⭐ Set true để làm sản phẩm nổi bật
+        },
+        {
+            id: "1-hop",
+            name: "1 HỘP TRỨNG GÀ THẢO DƯỢC SADU",
+            originalPrice: 0,
+            priceValue: 119500,
+            priceDisplay: "119.500đ",
+            specs: [
+                "✓ 1 hộp 12 quả",
+                "✓ Phụ thu 30.000đ tiền ship",
+                "✓ Bảo hành 1 đổi 1 (lỗi do vận chuyển)"
+            ],
+            highlightSpec: true,
+            image: "source/1-hop.webp",
+            featured: false // ⭐ Set true để làm sản phẩm nổi bật
+        },
 
 
         // {
@@ -364,19 +364,6 @@ const siteData = {
 
     // Customers for Alert Notification
     customers: [
-        // === COMBO CHÀO THÁNG 12 (ƯU ĐÃI MỚI NHẤT) ===
-        { name: 'Nguyễn Mai Anh', location: 'Hà Nội', product: 'COMBO CHÀO THÁNG 12' },
-        { name: 'Trần Tuấn Kiệt', location: 'TP. Hồ Chí Minh', product: 'COMBO CHÀO THÁNG 12' },
-        { name: 'Hoàng Phương Thảo', location: 'Đà Nẵng', product: 'COMBO CHÀO THÁNG 12' },
-        { name: 'Vũ Minh Trí', location: 'Hải Phòng', product: 'COMBO CHÀO THÁNG 12' },
-        { name: 'Lê Bích Ngọc', location: 'Hà Nội', product: 'COMBO CHÀO THÁNG 12' },
-        { name: 'Đặng Thanh Hương', location: 'Bắc Ninh', product: 'COMBO CHÀO THÁNG 12' },
-        { name: 'Phạm Trọng Hiếu', location: 'Quảng Ninh', product: 'COMBO CHÀO THÁNG 12' },
-        { name: 'Bùi Thu Trang', location: 'TP. Hồ Chí Minh', product: 'COMBO CHÀO THÁNG 12' },
-        { name: 'Đỗ Hoàng Yến', location: 'Cần Thơ', product: 'COMBO CHÀO THÁNG 12' },
-        { name: 'Ngô Quốc Bảo', location: 'Bình Dương', product: 'COMBO CHÀO THÁNG 12' },
-        { name: 'Trịnh Thùy Dung', location: 'Nghệ An', product: 'COMBO CHÀO THÁNG 12' },
-        { name: 'Lương Đình Khang', location: 'Hà Nội', product: 'COMBO CHÀO THÁNG 12' },
         // === COMBO 6 HỘP TẶNG 2 HỘP - TẶNG 1 HỘP TRÀ ===
         { name: 'Nguyễn Thị Hương', location: 'Hà Nội', product: 'COMBO 6 HỘP TẶNG 2 HỘP - TẶNG 1 HỘP TRÀ (100G)' },
         { name: 'Trần Mỹ Linh', location: 'TP. Hồ Chí Minh', product: 'COMBO 6 HỘP TẶNG 2 HỘP - TẶNG 1 HỘP TRÀ (100G)' },
@@ -388,7 +375,6 @@ const siteData = {
         { name: 'Cao Thị Minh', location: 'TP. Hồ Chí Minh', product: 'COMBO 6 HỘP TẶNG 2 HỘP - TẶNG 1 HỘP TRÀ (100G)' },
         { name: 'Tống Công Dũng', location: 'Bình Dương', product: 'COMBO 6 HỘP TẶNG 2 HỘP - TẶNG 1 HỘP TRÀ (100G)' },
 
-        /* Tạm ẩn các đơn của gói đang tắt (mở lại cùng với products[] khi bán lại)
         // === COMBO 3 HỘP TẶNG 1 HỘP ===
         { name: 'Lê Hoàng Nam', location: 'Đà Nẵng', product: 'COMBO 3 HỘP TẶNG 1 HỘP' },
         { name: 'Vũ Quỳnh Anh', location: 'Cần Thơ', product: 'COMBO 3 HỘP TẶNG 1 HỘP' },
@@ -424,14 +410,13 @@ const siteData = {
         { name: 'Nguyễn Quỳnh Nga', location: 'Hà Nội', product: '1 HỘP TRỨNG GÀ THẢO DƯỢC SADU' },
         { name: 'Lê Thị Kim Oanh', location: 'Bình Dương', product: '1 HỘP TRỨNG GÀ THẢO DƯỢC SADU' },
         { name: 'Dương Thị Hồng', location: 'Vĩnh Phúc', product: '1 HỘP TRỨNG GÀ THẢO DƯỢC SADU' },
-        */
     ],
 
     // Countdown Timer cho Quick Offer
     quickOfferCountdown: {
         enabled: true,
-        label: '⏱️ Ưu đãi kết thúc sau:',
-        endDate: '2026-12-04T23:59:59' // Ngày kết thúc chương trình: hết ngày 04/12/2026
+        label: 'Ưu đãi kết thúc sau:',
+        endDate: '' // Để trống = tự động đếm ngược đến hết ngày hôm nay (23:59:59)
     },
 
     // ============================================================
