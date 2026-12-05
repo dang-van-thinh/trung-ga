@@ -233,21 +233,21 @@ const siteData = {
             image: "source/combo-3hop.webp",
             featured: true // ⭐ Set true để làm sản phẩm nổi bật
         },
-        {
-            id: "1-hop",
-            name: "1 HỘP TRỨNG GÀ THẢO DƯỢC SADU",
-            originalPrice: 0,
-            priceValue: 119500,
-            priceDisplay: "119.500đ",
-            specs: [
-                "✓ 1 hộp 12 quả",
-                "✓ Phụ thu 30.000đ tiền ship",
-                "✓ Bảo hành 1 đổi 1 (lỗi do vận chuyển)"
-            ],
-            highlightSpec: true,
-            image: "source/1-hop.webp",
-            featured: false // ⭐ Set true để làm sản phẩm nổi bật
-        },
+        // {
+        //     id: "1-hop",
+        //     name: "1 HỘP TRỨNG GÀ THẢO DƯỢC SADU",
+        //     originalPrice: 0,
+        //     priceValue: 119500,
+        //     priceDisplay: "119.500đ",
+        //     specs: [
+        //         "✓ 1 hộp 12 quả",
+        //         "✓ Phụ thu 30.000đ tiền ship",
+        //         "✓ Bảo hành 1 đổi 1 (lỗi do vận chuyển)"
+        //     ],
+        //     highlightSpec: true,
+        //     image: "source/1-hop.webp",
+        //     featured: false // ⭐ Set true để làm sản phẩm nổi bật
+        // },
 
 
         // {
@@ -401,6 +401,7 @@ const siteData = {
         { name: 'Phan Hải Uyên', location: 'Hà Nội', product: 'COMBO 3 HỘP TẶNG 1 HỘP' },
         { name: 'Liên Nguyễn', location: 'Hưng Yên', product: 'COMBO 3 HỘP TẶNG 1 HỘP' },
 
+        /* Tạm ẩn các đơn của gói 1 hộp đang tắt
         // === 1 HỘP TRỨNG GÀ THẢO DƯỢC SADU ===
         { name: 'Đỗ Lan Anh', location: 'Hải Dương', product: '1 HỘP TRỨNG GÀ THẢO DƯỢC SADU' },
         { name: 'Vũ Thị Xuân', location: 'Hà Nội', product: '1 HỘP TRỨNG GÀ THẢO DƯỢC SADU' },
@@ -410,6 +411,7 @@ const siteData = {
         { name: 'Nguyễn Quỳnh Nga', location: 'Hà Nội', product: '1 HỘP TRỨNG GÀ THẢO DƯỢC SADU' },
         { name: 'Lê Thị Kim Oanh', location: 'Bình Dương', product: '1 HỘP TRỨNG GÀ THẢO DƯỢC SADU' },
         { name: 'Dương Thị Hồng', location: 'Vĩnh Phúc', product: '1 HỘP TRỨNG GÀ THẢO DƯỢC SADU' },
+        */
     ],
 
     // Countdown Timer cho Quick Offer
